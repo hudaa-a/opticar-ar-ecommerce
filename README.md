@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OpticAR
 
-## Getting Started
+Premium eyewear e-commerce platform with **Augmented Reality try-on**, built for the Moroccan market (MAD pricing, French/English).
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=flat-square&logo=supabase)
+![Three.js](https://img.shields.io/badge/Three.js-R3F-black?style=flat-square&logo=threedotjs)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Overview
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+OpticAR is a full-stack eyewear storefront where customers browse catalog, try glasses in AR via webcam, and place orders. Admins manage products, stock, orders (Kanban), and analytics through a secured dashboard.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Live demo:** _Coming soon_  
+**Admin:** Hidden path (configured via environment variables)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Customer
+- Product catalog with search, filters, and stock visibility
+- Product detail pages with 3D preview
+- **AR virtual try-on** (MediaPipe face tracking + Three.js GLB models)
+- Cart, wishlist, checkout flow
+- Bilingual UI (French / English) via `next-intl`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Admin dashboard
+- Secure login (Supabase Auth) on a secret URL path
+- Product CRUD, stock management
+- AR calibration editor per product
+- Catalog 3D preview editor
+- Orders Kanban: *En attente → Confirmée → Livrée → Facturée* (cancellation at any step)
+- Revenue analytics (Recharts)
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Layer | Technology |
+|-------|------------|
+| Framework | Next.js 14 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Database & Auth | Supabase (PostgreSQL, RLS) |
+| State | Zustand |
+| AR / 3D | Three.js, React Three Fiber, MediaPipe |
+| i18n | next-intl |
+| Charts | Recharts |
+
+---
+
+## Project structure
